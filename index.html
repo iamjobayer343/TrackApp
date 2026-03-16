@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Salah & Reading Tracker V3</title>
+<link rel="stylesheet" href="style.css">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#3498ff">
+</head>
+<body>
+
+<canvas id="starsCanvas"></canvas>
+
+<div class="container">
+
+<header>
+  <h1>📿 Salah & Reading Tracker V3</h1>
+  <p id="date"></p>
+  <p id="streak"></p>
+  <button id="darkBtn" onclick="toggleDark()">🌙 Dark Mode</button>
+</header>
+
+<h2>Salah Tracker</h2>
+<div class="salah-list">
+  <label><input type="checkbox" id="fajr"> Fajr</label>
+  <label><input type="checkbox" id="dhuhr"> Dhuhr</label>
+  <label><input type="checkbox" id="asr"> Asr</label>
+  <label><input type="checkbox" id="maghrib"> Maghrib</label>
+  <label><input type="checkbox" id="isha"> Isha</label>
+</div>
+
+<div class="progress-box">
+  <div id="progress"></div>
+</div>
+<p id="progressText"></p>
+
+<h2>Reading Tracker</h2>
+<input type="number" id="pages" placeholder="Pages read today">
+<button onclick="savePages()">Save Pages</button>
+<p id="pageResult"></p>
+
+<h2>⏱ Reading Timer</h2>
+<div class="timer"><span id="time">00:00</span></div>
+<button onclick="startTimer()">Start</button>
+<button onclick="stopTimer()">Stop</button>
+<button onclick="resetTimer()">Reset</button>
+
+<h2>📊 Daily Stats</h2>
+<table id="dailyStats">
+<thead>
+<tr>
+  <th>Date</th>
+  <th>Fajr</th>
+  <th>Dhuhr</th>
+  <th>Asr</th>
+  <th>Maghrib</th>
+  <th>Isha</th>
+  <th>Pages</th>
+  <th>Minutes</th>
+  <th>Notes</th>
+</tr>
+</thead>
+<tbody></tbody>
+</table>
+
+<h2>📈 Monthly Summary</h2>
+<p id="monthSummary">This month: 0 prayers, 0 pages, 0 min</p>
+
+<button class="reset" onclick="resetDay()">Reset Today</button>
+
+</div>
+
+<script src="script.js"></script>
+<script>
+if('serviceWorker' in navigator){
+  navigator.serviceWorker.register('sw.js')
+    .then(()=>console.log('Service Worker Registered'))
+    .catch(err=>console.log('SW Failed:', err));
+}
+</script>
+</body>
+</html>
